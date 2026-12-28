@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Safra Morta</title>
+<meta name="claude:search" content="Safra Morta é um jogo 3D de tiro em primeira pessoa com RPG e sobrevivência contra zumbis, na horizontal, para computador e celular. O jogador escolhe uma classe, vence hordas em seis salas (quintal, celeiro, milharal, matadouro, cemitério e fornalha), sobe de nível, escolhe habilidades e melhora armas. Visual de fazenda ao entardecer, em tons de cobre e azul-marinho.">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<link href="https://fonts.googleapis.com/css2?family=Saira+Extra+Condensed:wght@600;800&family=Saira+Semi+Condensed:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+  <canvas id="tela" aria-label="Jogo Safra Morta"></canvas>
+  <div id="dano"></div><div id="setaDano"></div>
+
+  <div id="hud" hidden>
+    <div id="topo"><b id="hSala"></b><span id="hHorda"></span></div>
+    <div id="chefe" hidden><b>O Ceifador</b><div class="barra"><i id="hChefe"></i></div></div>
+    <div id="vida"><div class="num"><b id="hVida">100</b><span id="hNivel">Nível 1</span></div><div class="barra"><i id="hVidaB"></i></div><div class="barra xp"><i id="hXp"></i></div><p id="hPontos"></p></div>
+    <div id="municao"><span id="hArma"></span><div class="num"><b id="hPente">12</b><span id="hReserva"></span></div><p><span id="hGran"></span> <span id="hSucata"></span></p></div>
+    <div id="mira"><i></i><i></i><i></i><i></i></div><div id="acerto"><i></i><i></i></div>
+    <div id="aviso"></div><div id="acao"></div><div id="marcas"></div><div id="flut"></div>
+    <div id="cartaz"><b></b><span></span><p></p></div>
+    <div id="toque">
+      <div id="alav"><i></i></div>
+      <button id="tAtira" aria-label="Atirar"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M12 1v6M12 17v6M1 12h6M17 12h6"/></svg></button>
+      <button id="tMira" aria-label="Mirar"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="1.5"/></svg></button>
+      <button id="tRec" aria-label="Recarregar"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.5-5.8M18 2v5h-5"/></svg></button>
+      <button id="tTroca" aria-label="Trocar de arma"><svg viewBox="0 0 24 24"><path d="M4 8h14l-4-4M20 16H6l4 4"/></svg></button>
+      <button id="tGran" aria-label="Granada"><svg viewBox="0 0 24 24"><circle cx="11" cy="15" r="6.5"/><path d="M9 8V5h5l5 5"/></svg></button>
+      <button id="tPula" aria-label="Pular"><svg viewBox="0 0 24 24"><path d="M5 14l7-8 7 8M5 20l7-8 7 8"/></svg></button>
+      <button id="tPausa" aria-label="Pausar"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button>
+    </div>
+  </div>
+
+  <section id="carga" class="painel"><h1>Safra Morta</h1><div class="barra"><i id="cBarra"></i></div><p id="cTexto">Preparando a fazenda</p></section>
+  <section id="menu" class="painel" hidden>
+    <h1>Safra Morta</h1>
+    <p>Seis salas, uma fazenda e zumbis cada vez mais fortes. Sobreviva às hordas, suba de nível e chegue vivo à Fornalha.</p>
+    <nav><button id="bCont" class="forte" hidden>Continuar</button><button id="bNovo">Novo jogo</button><button id="bAjuda">Como jogar</button><button id="bOpc">Opções</button></nav>
+    <p id="recorde"></p>
+  </section>
+  <section id="painel" class="painel" hidden></section>
+  <div id="cortina"><b></b><span></span></div>
+</div>
+<script src="vendor/three.bundle.js"></script>
+<script src="js/util.js"></script>
+<script src="js/corpos.js"></script>
+<script src="js/armas.js"></script>
+<script src="js/salas.js"></script>
+<script src="js/som.js"></script>
+<script src="js/jogo.js"></script>
+</body>
+</html>
